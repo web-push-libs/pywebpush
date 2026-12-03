@@ -241,3 +241,9 @@ use [Firebase Cloud Messaging](https://firebase.google.com/support/troubleshoote
 Please also note that sending messages directly to FCM is not supported by this library. In the past, you could use an insecure `gcm_key` as a proxy for the authentication service. [This was disabled in June 2024](https://firebase.google.com/docs/cloud-messaging/auth-server#authorize-legacy-protocol-send-requests).
 
 Sending WebPush messages to Google Chrome users should not be impacted by this change.
+
+
+# Et Cetera
+
+* [The AI development policy](AI.md)
+* [WebPush, ECDH P256 Encryption, and Quantum computing](docs/Post_Quantum.md)

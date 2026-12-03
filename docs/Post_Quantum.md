@@ -1,0 +1,10 @@
+# WebPush, ECDH P256 Encryption, and Quantum computing
+
+PyWebPush uses [RFC8291](https://rfcinfo.com/rfc-8291/) and [RFC8292](https://rfcinfo.com/rfc-8292/) specification, which both require ECDH P256 encryption.
+As of 02-Dec-2026, the [NSA recommended that projects stop using this encryption](https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF) for high value content due to potential compromise by Quantum Computers. Some have even speculated that [P-256 encryption may be broken](https://words.filippo.io/nsa-advisory/), however there is no confirmed proof of this, yet.
+
+The [recommendation from one of the authors](https://mailarchive.ietf.org/arch/msg/webpush/UP10l0jQAMxFrn06ox65WxiCLT4/) of RFC8291 and RFC8292 notes that switching to the more safe ML-DSA encryption format would generally result in encryption headers that are larger than the total message size available for WebPush messages. I will also note that messages that are relayed across bridge systems, like ones bound for Apple (APNS) or Google (FCM) mobile devices, have even smaller possible payloads due to issues with the required data wrapper. 
+
+It is therefore advised that any data included in the payload of a push message should be reasonably "low stakes". (e.g. you should not send nuclear missile control codes, passwords for powerplants, secret phrases for all of your bitcoin, or whatever) via webpush messages. If you _must_ use webpush for such actions, may I recommend that you instead send a URL to a properly secured payload via WebPush, or use WebPush to activate a similar fetch mechanism.
+
+The bar remains fairly high for things like calendar notifications, email alerts, cat facts, and other types of data, so there's no need to act until AWS offers kilobyte quantum computer access for $0.25 an hour.
